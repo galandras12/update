@@ -1,5 +1,15 @@
 # And Security - változásnapló
 
+## 1.10.2 - 2026-12-15
+Hibajavítás: riasztó e-mailek külső SMTP-bővítménnyel.
+- **Javítva:** a tűzfal néhány riasztása (pl. "Tömeges támadás érzékelve") a legkorábbi betöltési pillanatban keletkezett, mielőtt egy külső SMTP-bővítmény bekötötte volna a saját feladó-címét - rossz feladóval ment ki, vagy meg sem érkezett.
+- A túl korán keletkező riasztások most sorba kerülnek, és csak a WordPress teljes betöltése után mennek ki.
+
+## 1.10.1 - 2026-12-10
+Hibajavítás: a kötelező e-mail kétfaktoros hitelesítés tényleges kikényszerítése.
+- **Javítva:** a szerepkörön "kötelezővé" tett e-mail 2FA eddig csak az új bejelentkezéseknél érvényesült. Egy már bejelentkezett, a beállítás előtt létrejött munkamenet soha nem kapta meg a kötelező kódot.
+- A javítás a meglévő munkamenetet - jelszó nélkül - a rendes belépési 2FA-folyamatra irányítja, amíg az e-mail kódot nem igazolja.
+
 ## 1.10.0 - 2026-11-24
 Új Jelentés menüpont, grafikonokkal.
 - **Jelentés:** blokkolt kérés, naplózott esemény, egyedi támadó IP, aktív és inaktív tiltás, sikertelen próbálkozás, robot-, csapdamező-, captcha- és zárolt IP találat, sikeres belépés, tűzfal aktivitás és anomális pontszámú kérések - az utolsó 24 órára, 7, 30, 365 napra és összesítve.
